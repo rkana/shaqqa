@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دفتر كسوة الشقة</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0c5a58">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101c1c);--ink:light-dark(#12211f,#eef5f3);--soft:light-dark(#eef4f1,#1a2b2a);--mute:light-dark(#50625e,#a9bcb7);--line:light-dark(#cddad5,#344946);--top:light-dark(#0c5a58,#0a4443);--hot:light-dark(#c2410c,#ff9a62);--teal:light-dark(#0c5a58,#6fcac0);--on:light-dark(#fff,#1c0d04)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Tahoma,Arial,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h2{font-size:21px;margin:30px 0 12px}
+button,input,select,textarea{font:inherit;color:inherit;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px 12px}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.wrap{max-width:900px;margin:auto;padding-inline:16px}small{font-size:13px;color:var(--mute)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--top);color:#fff;padding:18px 0 22px}header h1{font-size:27px;line-height:1.3}header small{color:#d3e8e3}
+.role{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#0003;padding:5px;border-radius:13px;margin:14px 0 20px}
+.role button{background:none;border:0;color:#fff}.role [aria-pressed=true]{background:#fff;color:#0c4a48;font-weight:700}
+.bal b{display:block;font-size:clamp(34px,10vw,50px);line-height:1.25;font-weight:700}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:16px;margin-top:14px}.nums b{display:block;font-size:19px}
+
+#add{width:100%;min-height:68px;background:var(--hot);color:var(--on);border:0;font-size:21px;font-weight:700;margin-top:20px}
+.it{display:grid;grid-template-columns:1fr auto;gap:2px 12px;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:13px 0;background:none}
+.it b{font-weight:600}.it .m{text-align:end;font-weight:700;white-space:nowrap}.it .in{color:var(--teal)}.it.void b,.it.void .m{text-decoration:line-through;opacity:.6}
+.bar{display:grid;grid-template-columns:1fr auto;gap:3px 10px;margin-bottom:13px}.bar i{grid-column:1/-1;height:12px;background:var(--soft);border-radius:6px;overflow:hidden}.bar i::before{content:"";display:block;height:100%;width:var(--w);background:var(--teal)}
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}figure{margin:0}.pair svg,.pair img,.pair video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px;background:var(--soft)}
+.log{list-style:none;margin:0;padding:0}.log li{padding:10px 0;border-bottom:1px solid var(--line)}.log small{display:block}
+footer{padding:30px 0 50px}
+
+dialog{border:0;border-radius:16px;background:var(--bg);color:var(--ink);width:min(480px,calc(100vw - 20px));max-height:94dvh;overflow:auto;padding:18px}dialog::backdrop{background:#0009}
+form{display:grid;gap:13px}form h2{margin:0}label{display:grid;gap:4px;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+fieldset label{position:relative}fieldset input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0}fieldset span{display:grid;place-items:center;text-align:center;min-height:52px;border:1px solid var(--line);border-radius:10px;font-size:14px;padding:4px}
+fieldset input:checked+span{background:var(--top);color:#fff}fieldset input:focus-visible+span{outline:3px solid var(--hot)}
+.go{background:var(--hot);color:var(--on);border:0;font-weight:700}#err{color:var(--hot);font-weight:600}
+#pv img,#pv video{max-width:100%;max-height:210px;border-radius:10px}
+
+#send{width:100%;min-height:56px;background:var(--top);color:#fff;border:0;font-weight:700;font-size:18px;margin-top:10px}
+.sub{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.pick{display:grid;place-items:center;text-align:center;border:1px solid var(--line);border-radius:10px;min-height:46px;position:relative;cursor:pointer;font-weight:400;padding:6px}
+.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.pick:focus-within{outline:3px solid var(--hot)}
+#msg{position:fixed;inset-inline:16px;bottom:18px;max-width:600px;margin:auto;background:var(--ink);color:var(--bg);padding:13px 16px;border-radius:12px;z-index:9}
+.gal{display:grid;gap:8px}.gal img,.gal video{width:100%;border-radius:9px;aspect-ratio:4/3;object-fit:cover;background:var(--soft);display:block}.gal button{width:100%;min-height:44px;font-size:13px}
+#who{position:fixed;inset:0;background:var(--top);color:#fff;z-index:20;display:grid;place-content:center;gap:14px;padding:24px;text-align:center}#who button{min-height:64px;font-size:19px;font-weight:700;background:#fff;color:#0c4a48}
+</style></head><body>
+<header><div class="wrap"><h1>دفتر كسوة الشقة</h1><small id="sub"></small>
+<div class="bal" style="margin-top:16px"><span>الباقي مع المتعهد</span><b id="bal"></b></div><div class="nums" id="nums"></div></div></header>
+<main class="wrap">
+<button id="add">إضافة</button><button id="send"></button>
+<div class="sub"><label class="pick">استيراد ملف وصلني<input type="file" id="imp"></label><button id="all">إرسال نسخة كاملة</button></div>
+<h2>الحركات</h2><input id="q" type="search" placeholder="ابحث: بلاط، مطبخ، حمام…" aria-label="بحث في الحركات" style="width:100%"><div id="list"></div>
+<div id="catbox"><h2>أين ذهبت المصاريف</h2><div id="cats"></div></div>
+<h2>الغرف قبل وبعد</h2><p style="margin-bottom:12px"><small>الصور تُرسل مع الملف. الفيديو يبقى على هذا الهاتف، فأرسله وحده بالواتس آب.</small></p><div class="rooms" id="rooms"></div>
+<h2>سجل التغييرات</h2><ul class="log" id="log"></ul>
+</main><footer class="wrap"><small>كل عملة تُحسب وحدها دون تحويل. الإلغاء لا يمحو الحركة، بل يبقيها مشطوبة. البيانات محفوظة على هذا الهاتف فقط، فأرسل نسخة كاملة من وقت لآخر.</small><p><button id="chg" style="margin-top:14px">تغيير المستخدم</button></p></footer>
+<div id="msg" role="status" hidden></div>
+<div id="who" hidden><h1>من يستخدم هذا الهاتف؟</h1><button data-r="con">المتعهد</button><button data-r="own">صاحب الشقة</button></div>
+<dialog id="dlg" aria-labelledby="ft"><form id="f" novalidate><h2 id="ft">إضافة حركة</h2>
+<label>صورة الورقة أو الفاتورة<input type="file" id="file" accept="image/*"></label><div id="pv"></div>
+<fieldset aria-label="نوع الحركة"><label><input type="radio" name="kind" value="mat" id="k-mat" checked><span>مواد</span></label><label><input type="radio" name="kind" value="lab" id="k-lab"><span>أجرة يد</span></label><label><input type="radio" name="kind" value="pay" id="k-pay"><span>دفعة للمتعهد</span></label></fieldset>
+<div class="two"><label>المبلغ<input id="amt" inputmode="decimal" dir="ltr" autocomplete="off"></label><label>العملة<select id="cur"><option value="USD">دولار</option><option value="SYP">ليرة جديدة</option><option value="OLD">ليرة قديمة</option></select></label></div>
+<label>البيان<input id="txt" placeholder="مثلاً: سيراميك الحمام"></label>
+<div class="two" id="where"><label>البند<select id="cat"></select></label><label>الغرفة<select id="room"></select></label></div>
+<label>التاريخ<input id="date" type="date"></label>
+<p id="err" role="alert"></p><button class="go" id="save">حفظ</button>
+<div class="two"><button type="button" id="void">إلغاء الحركة</button><button type="button" id="close">إغلاق</button></div></form></dialog>
+<script src="app.js"></script></body></html>
